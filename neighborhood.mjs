@@ -103,13 +103,13 @@ const box = (P, [x0, x1], [y0, y1], [z0, z1], [top, front, side]) =>
   face([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], front) +
   face([P(x0, y0, z1), P(x0, y1, z1), P(x1, y1, z1), P(x1, y0, z1)], top);
 
-function building(P, C, { x, y, width = 0.88, depth = 0.58, lot, scale = lot / 36, levels, wall, roof, blink }) {
+function building(P, C, { x, y, lot, scale = lot / 36, levels, wall, roof, blink }) {
   const floor = 8.6 * scale;
   const base = 6.5 * scale;
   const floors = Math.max(1, ...levels);
   const eaves = base + floors * floor + 2 * scale;
   const ridge = eaves + 13 * scale;
-  const [x1, y1, xm] = [x + width, y + depth, x + width / 2];
+  const [x1, y1, xm] = [x + 0.88, y + 0.58, x + 0.44];
   const [front, side] = C.walls[wall];
   const [roofLeft, roofRight] = C.roofs[roof];
   const gable = [P(x, y1, eaves), P(xm, y1, ridge), P(x1, y1, eaves)];
@@ -121,7 +121,7 @@ function building(P, C, { x, y, width = 0.88, depth = 0.58, lot, scale = lot / 3
     face([P(x, y1), P(x1, y1), P(x1, y1, eaves), P(xm, y1, ridge), P(x, y1, eaves)], front) +
     `<path d="M${points(gable)}" fill="none" stroke="${C.trim}" stroke-width="${n(1.3 * scale)}" stroke-linejoin="round"/>`;
 
-  const column = (width - 0.11) / 7;
+  const column = 0.11;
   const pane = [column * 0.68 * lot, floor * 0.6];
   const window = (left, z) => {
     const [u, v] = P(left, y1, z);
@@ -316,8 +316,8 @@ function legend(C, { legend: { y, room, ...presets } }, months, value, unit) {
 
 // ---- Files
 
-const document = (width, height, viewBox, label, font, css, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${viewBox}" role="img" aria-label="${label}">` +
+const document = ({ width, height }, label, font, css, body) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">` +
   `<style>@font-face{font-family:Bricolage;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:400 800}text{font-family:Bricolage,"Trebuchet MS",sans-serif}${css}</style>` +
   `<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".62"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>${body}</svg>\n`;
 
@@ -330,11 +330,8 @@ export function neighborhood({ days, today, unit, font }) {
   for (const [theme, C] of Object.entries(THEMES)) {
     for (const [name, layout] of Object.entries(LAYOUTS)) {
       const scene = city(C, layout, months, value);
-      files[`${name}-${theme}.svg`] = document(layout.width, layout.height, `0 0 ${layout.width} ${layout.height}`, label, font, scene.css, sky(C, layout) + scene.svg + title(C, layout) + legend(C, layout, months, value, unit));
+      files[`${name}-${theme}.svg`] = document(layout, label, font, scene.css, sky(C, layout) + scene.svg + title(C, layout) + legend(C, layout, months, value, unit));
     }
-    const house = building(projection([4, 78], 36), C, { x: 0, y: 0, width: 1.05, depth: 0.95, lot: 36, scale: 1.05, levels: [2, 2, 2, 2, 2, 2, 2], wall: 3, roof: 0 });
-    const words = text(92, 60, 23, 700, C.text, "OpenSub") + text(92, 83, 16, 400, C.muted, "ChatGPT inside Cursor,") + text(92, 103, 16, 400, C.muted, "written in Rust");
-    files[`opensub-${theme}.svg`] = document(283, 106, "0 6 283 106", "OpenSub. ChatGPT inside Cursor, written in Rust.", font, "", house + words);
   }
   return files;
 }
