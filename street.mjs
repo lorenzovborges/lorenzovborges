@@ -2,7 +2,7 @@
 // Inside a piece the ground is at 0 and up is negative, so a roof at -150 is 150 high.
 import { THEMES, cloud, document, face, n, random, text } from "./neighborhood.mjs";
 
-const LABEL = "Technologies as a street of shops: TypeScript, React, Tailwind CSS, Node.js, Postgres, Convex, Rust, Playwright, Java, Next.js and Docker.";
+const LABEL = "Technologies as a street of shops: TypeScript, React, Tailwind CSS, Node.js, Postgres, Spring, Rust, Playwright, Java, Next.js and Docker.";
 
 const [CORAL, YELLOW, GREEN, BLUE, PURPLE, PAPER, NAVY] = ["#ff7a59", "#ffd34d", "#4cc97a", "#4cc2ff", "#b48ce0", "#f4f6fb", "#1b2342"];
 const [LIT, DARK, TIRE, HUB] = ["#ffd166", "#0f1428", "#0b0f1e", "#aab4c8"];
@@ -14,7 +14,7 @@ const PAINT = {
     frame: "#141a30", cornice: "#c9d3f0", trim: "#c9d3f0", pole: "#8492c2", shelf: "#8a6a35", glass: ["#ffe9b0", "#ffc860"], unlit: "#26315c",
     skin: "#f0c7a4", clothes: ["#ffb48f", "#8fd0ff", "#c5e08f"],
     typescript: ["#35519a", "#2a4180", "#9ccbff"], react: ["#3b4776", "#5267a8", "#6fe0ff"], tailwind: ["#2c6075", "#0f2c38", "#8fe9f8"],
-    node: ["#4a5a63", "#3c873a", "#ffffff"], postgres: ["#a3aed2", "#7a87b5", "#1b2342"], convex: ["#5f4b8b", "#ffc24a", "#ffe0a0"],
+    node: ["#4a5a63", "#3c873a", "#ffffff"], postgres: ["#a3aed2", "#7a87b5", "#1b2342"], spring: ["#3e6a3c", "#ff8fb3", "#9be564"],
     rust: ["#5f4b50", "#b9542e", "#fff1e0"], playwright: ["#7a374c", "#fff3d6", "#3a1420"], masks: ["#4cc97a", "#ff7a66"],
     java: ["#93502f", "#ffe9cf", "#ff8f5a"], next: ["#05070d", "#ffffff"], docker: ["#2496ed", "#1b78c2", "#ffffff"],
   },
@@ -23,7 +23,7 @@ const PAINT = {
     frame: "#ffffff", cornice: "#b4c2d6", trim: "#ffffff", pole: "#7d8899", shelf: "#6f8aa0", glass: ["#d6eefb", "#a9d6ef"], unlit: "#d8e6f2",
     skin: "#d9a27c", clothes: ["#e0633f", "#2f7fc4", "#5f9470"],
     typescript: ["#9cc1ef", "#7fabe2", "#174f9f"], react: ["#dde6f3", "#8fabd6", "#0b7f9f"], tailwind: ["#b5e3e6", "#ffffff", "#0b7285"],
-    node: ["#eceee4", "#3c873a", "#ffffff"], postgres: ["#f1ebdd", "#d5ccb8", "#2f4d70"], convex: ["#d8c9f0", "#d08c0c", "#5d3391"],
+    node: ["#eceee4", "#3c873a", "#ffffff"], postgres: ["#f1ebdd", "#d5ccb8", "#2f4d70"], spring: ["#cbe5b4", "#ef6f95", "#2f6b18"],
     rust: ["#dcc4b0", "#b7501f", "#fff4e6"], playwright: ["#e58f86", "#fff8e6", "#5a1f2b"], masks: ["#2fa45c", "#d9482f"],
     java: ["#a9552f", "#fff1dd", "#ef7a45"], next: ["#12151b", "#ffffff"], docker: ["#2496ed", "#1b78c2", "#ffffff"],
   },
@@ -35,7 +35,7 @@ const LAYOUTS = {
     width: 880, height: 296, kite: 0,
     rows: [{
       y: 228, road: 50, sky: [4, 110], far: "wide 11", clouds: [[184, 50, 0.95], [474, 48, 1.1], [684, 42, 0.9]],
-      shops: [["TypeScript", 10], ["React", 170], ["Tailwind CSS", 270], ["Node.js", 384], ["Postgres", 471], ["Convex", 587], ["Rust", 664], ["Playwright", 757]],
+      shops: [["TypeScript", 10], ["React", 170], ["Tailwind CSS", 270], ["Node.js", 384], ["Postgres", 471], ["Spring", 587], ["Rust", 664], ["Playwright", 757]],
       sidewalk: [["cart", 127], ["bush", 467], ["bush", 583]],
       people: [[352, 0, "walk"], [508, 1, "back"], [735, 2, "back"]],
       traffic: [["bus", 196, 41], ["truck", 516, 41]],
@@ -46,7 +46,7 @@ const LAYOUTS = {
     width: 358, height: 736, kite: 26,
     rows: [{
       y: 200, road: 16, sky: [2, 90], far: "phone 5", clouds: [[196, 46, 0.8]],
-      shops: [["TypeScript", 12], ["React", 174], ["Convex", 276]], sidewalk: [["bush", 9.5]], people: [[54, 0, "walk"]],
+      shops: [["TypeScript", 12], ["React", 174], ["Spring", 276]], sidewalk: [["bush", 9.5]], people: [[54, 0, "walk"]],
     }, {
       y: 436, road: 16, sky: [256, 334], far: "phone 6", clouds: [[238, 294, 0.75]],
       shops: [["Tailwind CSS", 14], ["Node.js", 132], ["Postgres", 228]], sidewalk: [["bush", 220]], people: [[150, 1, "back"]],
@@ -197,20 +197,23 @@ const SHOPS = {
     );
   },
 
-  // An optician sells convex lenses.
-  Convex({ K, night, neon, glass, pane, door, spill }) {
-    const [wall, gold, sign] = K.convex;
-    const lens = (x) => circle(x, -104, 14.5, night ? "#bfe8ff" : "#e8f7ff", ` fill-opacity="${night ? 0.22 : 0.9}" stroke="${gold}" stroke-width="4"`);
-    const ring = (x, y) => `M${x} ${y}a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0`;
-    const frames = [NAVY, "#c44429", "#1b7fb8"];
-    const shelf = (y, first) =>
-      rect(8, y + 5, 34, 1.4, K.shelf) + [13, 26, 38].map((x, i) => line(ring(x - 5, y) + ring(x + 0.6, y), frames[(i + first) % 3], 1.2)).join("");
+  // A flower shop. The flower on the roof has a spring for a stem, and the vases are boots.
+  Spring({ K, night, neon, glass, pane, door, spill }) {
+    const [wall, pink, sign] = K.spring;
+    const flower = (x, y, r, color) => circle(x, y, r, color) + circle(x, y, r * 0.4, YELLOW);
+    const petals = Array.from({ length: 8 }, (_, i) => circle(37 + 8.6 * Math.cos((i * Math.PI) / 4), -157 + 8.6 * Math.sin((i * Math.PI) / 4), 5.2, pink)).join("");
+    const flowerBox = (x) =>
+      flower(x + 1, -94, 2.8, CORAL) + flower(x + 6.5, -95.5, 2.8, PAPER) + flower(x + 12, -94, 2.8, pink) + flower(x + 17.5, -95.5, 2.8, PURPLE) + rect(x - 3, -92, 24, 5, "#a9552f", 1);
+    const boot = (x, color, [left, middle, right]) =>
+      line(`M${x + 3.5} -28l-3 -7M${x + 3.5} -28l.5 -11M${x + 3.5} -28l4 -6.5`, "#2f7d3a", 1.1) + flower(x + 0.5, -35, 2.9, left) + flower(x + 4, -39.5, 2.9, middle) + flower(x + 7.6, -34.6, 2.9, right) +
+      path(`M${x} -28h7v8q0 1.5 2 2q4 1 4 5h-13z`, color) + rect(x - 0.5, -29, 8, 2, "#ffffff") + rect(x - 0.5, -14, 14, 2, NAVY);
+    const awning = [0, 1, 2, 3, 4, 5, 6].map((i) => path(`M${n(i * 10.6 - 0.1)} -58h10.6L${n(i * 11.7 + 7.7)} -48a5.85 4 0 0 1 -11.7 0z`, i % 2 ? "#ffffff" : pink)).join("");
     return (
-      rect(0, -158, 74, 158, wall) + rect(-3, -162, 80, 6, K.cornice) + pane(12, -149, 18, 21) + pane(44, -149, 18, 21, false) +
-      lens(21) + lens(53) + line("M34.5 -106q2.5 -4 5 0M6.5 -106l-5 -4M67.5 -106l5 -4", gold, 3.6, ROUND) +
-      `<g class="glint">${line("M15 -100l9 -10M47 -100l9 -10", "#ffffff", 2.4, ROUND)}</g>` +
-      neon(37, -66, 18.5, "Convex", sign) + face([[2, -58], [72, -58], [77, -48], [-3, -48]], gold) +
-      glass(6, -47, 38, 35) + door(50, 18, 44, night ? "#43365c" : "#9a7fc4") + shelf(-38, 0) + shelf(-25, 1) + spill(6, 38)
+      `<g class="coil">${line("M31 -127l12 -3.5l-12 -3.5l12 -3.5l-12 -3.5l12 -3.5l-6 -2", K.cornice, 2.2, `${ROUND} stroke-linejoin="round"`)}</g>` +
+      `<g class="bloom">${petals}${circle(37, -157, 5.6, YELLOW)}</g>` +
+      rect(0, -122, 74, 122, wall) + rect(-3, -126, 80, 6, K.cornice) + pane(12, -114, 18, 21) + pane(44, -114, 18, 21, false) + flowerBox(12) + flowerBox(44) +
+      neon(37, -66, 20, "Spring", sign) + glass(6, -47, 38, 35) + door(50, 18, 44, night ? "#2b4a2d" : "#6fa65a") +
+      boot(9, "#c44429", [PURPLE, CORAL, PAPER]) + boot(27, "#1b7fb8", [CORAL, PAPER, PURPLE]) + awning + spill(6, 38)
     );
   },
 
@@ -376,10 +379,11 @@ const motion = (width) => [
   ".gear{animation:gear 16s linear infinite;transform-origin:70px -103px}@keyframes gear{to{transform:rotate(360deg)}}",
   ".spark{animation:spark 2.4s steps(1) infinite}@keyframes spark{0%,14%,28%,60%{opacity:1}7%,21%,40%,74%{opacity:0}}",
   ".bulb{animation:bulb 1.2s steps(1) infinite}@keyframes bulb{50%{opacity:.35}}",
-  ".glint{animation:glint 7s ease-in-out infinite}@keyframes glint{0%,70%,100%{opacity:.25}82%{opacity:1}}",
+  ".coil{animation:coil 5s ease-in-out infinite;transform-origin:37px -126px}@keyframes coil{0%,60%,100%{transform:none}70%{transform:scaleY(.7)}80%{transform:scaleY(1.12)}90%{transform:scaleY(.94)}}",
+  ".bloom{animation:bloom 5s ease-in-out infinite}@keyframes bloom{0%,60%,100%{transform:none}70%{transform:translateY(6.2px)}80%{transform:translateY(-2.5px)}90%{transform:translateY(1.2px)}}",
   ".steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{transform:translateY(3px);opacity:0}40%{opacity:1}100%{transform:translateY(-4px);opacity:0}}",
   ".tail{animation:tail 4s ease-in-out infinite alternate;transform-origin:1px -1px}@keyframes tail{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}",
-  "@media (prefers-reduced-motion:reduce){.cloud,.drive,.walk,.back,.leg,.sock,.kite,.electron,.gear,.spark,.bulb,.glint,.steam,.tail{animation:none}.electron{offset-distance:20%}}",
+  "@media (prefers-reduced-motion:reduce){.cloud,.drive,.walk,.back,.leg,.sock,.kite,.electron,.gear,.spark,.bulb,.coil,.bloom,.steam,.tail{animation:none}.electron{offset-distance:20%}}",
 ].join("");
 
 const fade = (id, from, to) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" ${from}/><stop offset="1" ${to}/></linearGradient>`;
