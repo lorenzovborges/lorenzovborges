@@ -7,7 +7,7 @@ const ROLE = "Full-stack engineer";
 const STACK = ["TypeScript, React, Next.js,", "Postgres and Rust"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const THEMES = {
+export const THEMES = {
   dark: {
     night: true, text: "#f0f6fc", muted: "#9aa4b2",
     walls: [["#46558a", "#303b63"], ["#5f4d80", "#43365c"], ["#35627f", "#25475e"], ["#6d5468", "#4d3b4a"], ["#40686a", "#2d4a4c"]],
@@ -47,11 +47,11 @@ const LAYOUTS = {
 
 const DAY = 864e5;
 const isoDate = (time) => new Date(time).toISOString().slice(0, 10);
-const n = (value) => +value.toFixed(1);
+export const n = (value) => +value.toFixed(1);
 const sum = (values) => values.reduce((a, b) => a + b, 0);
 
 // The same text always gives the same numbers, so a tree does not move from one day to the next.
-function random(text) {
+export function random(text) {
   let a = 2166136261;
   for (const char of text) a = Math.imul(a ^ char.charCodeAt(0), 16777619);
   return () => {
@@ -95,8 +95,8 @@ function windowValue(months) {
 
 const projection = ([ox, oy], lot) => (x, y, z = 0) => [ox + (x + y) * lot, oy + ((y - x) * lot) / 2 - z];
 const points = (list) => list.map(([x, y]) => `${n(x)} ${n(y)}`).join("L");
-const face = (list, fill, extra = "") => `<path d="M${points(list)}z" fill="${fill}"${extra}/>`;
-const text = (x, y, size, weight, fill, content, extra = "") => `<text x="${n(x)}" y="${n(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}"${extra}>${content}</text>`;
+export const face = (list, fill, extra = "") => `<path d="M${points(list)}z" fill="${fill}"${extra}/>`;
+export const text = (x, y, size, weight, fill, content, extra = "") => `<text x="${n(x)}" y="${n(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}"${extra}>${content}</text>`;
 
 const box = (P, [x0, x1], [y0, y1], [z0, z1], [top, front, side]) =>
   face([P(x0, y0, z0), P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z1)], side) +
@@ -268,13 +268,13 @@ function city(C, layout, months, value) {
   return { svg: ground + blocks, css };
 }
 
+export function cloud([x, y, k], i) {
+  const puff = (r, dx, dy) => `a${n(r * k)} ${n(r * k)} 0 0 1 ${n(dx * k)} ${n(dy * k)}`;
+  return `<path class="cloud" style="animation-delay:${-i * 13}s" d="M${x} ${y}${puff(11, 3, -21)}${puff(17, 32, -7)}${puff(13, 22, 6)}${puff(11, 4, 22)}z" fill="#e3edf7"/>`;
+}
+
 function sky(C, { width, moon, clouds, stars }) {
-  if (!C.night) {
-    return clouds.map(([x, y, k], i) => {
-      const puff = (r, dx, dy) => `a${n(r * k)} ${n(r * k)} 0 0 1 ${n(dx * k)} ${n(dy * k)}`;
-      return `<path class="cloud" style="animation-delay:${-i * 13}s" d="M${x} ${y}${puff(11, 3, -21)}${puff(17, 32, -7)}${puff(13, 22, 6)}${puff(11, 4, 22)}z" fill="#e3edf7"/>`;
-    }).join("");
-  }
+  if (!C.night) return clouds.map(cloud).join("");
   const [seed, height, visible] = stars;
   const rand = random(`stars ${seed}`);
   const list = Array.from({ length: 46 }, () => ({ x: rand() * width, y: rand() * height, r: 0.6 + rand() * 0.8, o: 0.35 + rand() * 0.5 })).filter(({ x, y }) => visible(x, y));
@@ -316,7 +316,7 @@ function legend(C, { legend: { y, room, ...presets } }, months, value, unit) {
 
 // ---- Files
 
-const document = ({ width, height }, label, font, css, body) =>
+export const document = ({ width, height }, label, font, css, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">` +
   `<style>@font-face{font-family:Bricolage;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:400 800}text{font-family:Bricolage,"Trebuchet MS",sans-serif}${css}</style>` +
   `<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".62"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>${body}</svg>\n`;
