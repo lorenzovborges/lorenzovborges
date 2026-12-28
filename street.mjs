@@ -2,30 +2,30 @@
 // Inside a piece the ground is at 0 and up is negative, so a roof at -150 is 150 high.
 import { THEMES, cloud, document, face, n, random, text } from "./neighborhood.mjs";
 
-const LABEL = "Technologies as a street of shops: TypeScript, React, Tailwind CSS, Node.js, Postgres, Spring, Rust, Playwright, Java, Next.js and Docker.";
+const LABEL = "Technologies as a street of shops: TypeScript, React, Tailwind CSS, Next.js, Node.js, Postgres, Spring, Rust, Playwright, Java and Docker.";
 
 const [CORAL, YELLOW, GREEN, BLUE, PURPLE, PAPER, NAVY] = ["#ff7a59", "#ffd34d", "#4cc97a", "#4cc2ff", "#b48ce0", "#f4f6fb", "#1b2342"];
 const [LIT, DARK, TIRE, HUB] = ["#ffd166", "#0f1428", "#0b0f1e", "#aab4c8"];
-const HAIR = ["#3a2a20", "#1b2342", "#7a4a2a"];
+const HAIR = ["#3a2a20", "#a8481f", "#7a4a2a"];
 
 const PAINT = {
   dark: {
     sidewalk: "#2d3960", curb: "#46548a", road: "#171f3a", lane: "#4a5789", edge: "#111830", far: "#151c33", farLit: "#3a3f55",
     frame: "#141a30", cornice: "#c9d3f0", trim: "#c9d3f0", pole: "#8492c2", shelf: "#8a6a35", glass: ["#ffe9b0", "#ffc860"], unlit: "#26315c",
     skin: "#f0c7a4", clothes: ["#ffb48f", "#8fd0ff", "#c5e08f"],
-    typescript: ["#35519a", "#2a4180", "#9ccbff"], react: ["#3b4776", "#5267a8", "#6fe0ff"], tailwind: ["#2c6075", "#0f2c38", "#8fe9f8"],
+    typescript: ["#35519a", "#2a4180", "#9ccbff"], react: ["#3b4776", "#5267a8", "#6fe0ff"], tailwind: "#0c4a6e",
     node: ["#4a5a63", "#3c873a", "#ffffff"], postgres: ["#a3aed2", "#7a87b5", "#1b2342"], spring: ["#3e6a3c", "#ff8fb3", "#9be564"],
-    rust: ["#5f4b50", "#b9542e", "#fff1e0"], playwright: ["#7a374c", "#fff3d6", "#3a1420"], masks: ["#4cc97a", "#ff7a66"],
-    java: ["#93502f", "#ffe9cf", "#ff8f5a"], next: ["#05070d", "#ffffff"], docker: ["#2496ed", "#1b78c2", "#ffffff"],
+    rust: ["#5f4b50", "#b9542e", "#fff1e0"], playwright: ["#c4384a", "#8d2535", "#fff3d6", "#3a1420"], masks: ["#4cc97a", "#ff7a66"],
+    java: ["#93502f", "#ffe9cf", "#ff8f5a"], next: ["#080b15", "#26315c", "#ffe9b0"], docker: ["#2496ed", "#1b78c2", "#ffffff"],
   },
   light: {
     sidewalk: "#e4e8ee", curb: "#c3cbd7", road: "#c6cedb", lane: "#ffffff", edge: "#b7a07b", far: "#eef2f7", farLit: "#dfe6ef",
     frame: "#ffffff", cornice: "#b4c2d6", trim: "#ffffff", pole: "#7d8899", shelf: "#6f8aa0", glass: ["#d6eefb", "#a9d6ef"], unlit: "#d8e6f2",
     skin: "#d9a27c", clothes: ["#e0633f", "#2f7fc4", "#5f9470"],
-    typescript: ["#9cc1ef", "#7fabe2", "#174f9f"], react: ["#dde6f3", "#8fabd6", "#0b7f9f"], tailwind: ["#b5e3e6", "#ffffff", "#0b7285"],
+    typescript: ["#9cc1ef", "#7fabe2", "#174f9f"], react: ["#dde6f3", "#8fabd6", "#0b7f9f"], tailwind: "#075985",
     node: ["#eceee4", "#3c873a", "#ffffff"], postgres: ["#f1ebdd", "#d5ccb8", "#2f4d70"], spring: ["#cbe5b4", "#ef6f95", "#2f6b18"],
-    rust: ["#dcc4b0", "#b7501f", "#fff4e6"], playwright: ["#e58f86", "#fff8e6", "#5a1f2b"], masks: ["#2fa45c", "#d9482f"],
-    java: ["#a9552f", "#fff1dd", "#ef7a45"], next: ["#12151b", "#ffffff"], docker: ["#2496ed", "#1b78c2", "#ffffff"],
+    rust: ["#dcc4b0", "#b7501f", "#fff4e6"], playwright: ["#d5434a", "#9c2f36", "#fff8e6", "#5a1f2b"], masks: ["#2fa45c", "#d9482f"],
+    java: ["#a9552f", "#fff1dd", "#ef7a45"], next: ["#171b24", "#8fb4cc", "#ffd34d"], docker: ["#2496ed", "#1b78c2", "#ffffff"],
   },
 };
 
@@ -35,25 +35,26 @@ const LAYOUTS = {
     width: 880, height: 296, kite: 0,
     rows: [{
       y: 228, road: 50, sky: [4, 110], far: "wide 11", clouds: [[184, 50, 0.95], [474, 48, 1.1], [684, 42, 0.9]],
-      shops: [["TypeScript", 10], ["React", 170], ["Tailwind CSS", 270], ["Node.js", 384], ["Postgres", 471], ["Spring", 587], ["Rust", 664], ["Playwright", 757]],
-      sidewalk: [["cart", 127], ["bush", 467], ["bush", 583]],
-      people: [[352, 0, "walk"], [508, 1, "back"], [735, 2, "back"]],
-      traffic: [["bus", 196, 41], ["truck", 516, 41]],
+      shops: [["TypeScript", 10], ["React", 175], ["Next.js", 345], ["Node.js", 477], ["Postgres", 572], ["Spring", 696], ["Rust", 784]],
+      sidewalk: [["cart", 127], ["bush", 564], ["bush", 690]],
+      people: [[222, 0, "walk"], [628, 1, "back"], [842, 2, "back"]],
+      traffic: [["bus", 326, 41], ["truck", 590, 41]],
       cars: [[CORAL, "#c44429", 19], [YELLOW, "#c4950f", 31]],
     }],
   },
   phone: {
-    width: 358, height: 736, kite: 26,
+    width: 358, height: 742, kite: 26,
     rows: [{
       y: 200, road: 16, sky: [2, 90], far: "phone 5", clouds: [[196, 46, 0.8]],
-      shops: [["TypeScript", 12], ["React", 174], ["Spring", 276]], sidewalk: [["bush", 9.5]], people: [[54, 0, "walk"]],
+      shops: [["TypeScript", 12], ["React", 184]], sidewalk: [["bush", 9.5]], people: [[54, 0, "walk"]],
     }, {
       y: 436, road: 16, sky: [256, 334], far: "phone 6", clouds: [[238, 294, 0.75]],
-      shops: [["Tailwind CSS", 14], ["Node.js", 132], ["Postgres", 228]], sidewalk: [["bush", 220]], people: [[150, 1, "back"]],
+      shops: [["Next.js", 16], ["Node.js", 154], ["Spring", 256]], sidewalk: [["bush", 145], ["bush", 345]], people: [[150, 1, "back"]],
     }, {
-      y: 652, road: 58, sky: [492, 570], far: "phone 7", clouds: [[84, 536, 0.8]],
-      shops: [["Rust", 78], ["Playwright", 178]], sidewalk: [["cart", 14], ["tree", 326]], people: [[172, 2, "back"]],
-      traffic: [["truck", 196, 37.4], ["bus", 8, 70.5]],
+      y: 632, road: 84, sky: [488, 554], far: "phone 7", clouds: [[84, 514, 0.8]],
+      shops: [["Rust", 78], ["Postgres", 184]], sidewalk: [["cart", 14], ["tree", 326]], people: [[172, 2, "back"]],
+      traffic: [["truck", 200, 52], ["bus", 8, 97]],
+      cars: [[YELLOW, "#c4950f", 24]],
     }],
   },
 };
@@ -116,42 +117,46 @@ const SHOPS = {
     );
   },
 
-  // An observatory with an atom on the dome.
-  React({ K, night, neon, pane, door, spill }) {
+  // An observatory with an atom on the dome. Tailwind CSS sells kites in its window, under ten shades of one color, and somebody upstairs already flies one.
+  React({ K, night, kite, neon, glass, pane, door, spill }) {
     const [wall, dome, sign] = K.react;
     const angles = [0, 60, 120];
     const orbits = (width, opacity) => angles.map((angle) =>
-      `<ellipse cx="48" cy="-108" rx="33" ry="12" transform="rotate(${angle} 48 -108)" fill="none" stroke="${sign}" stroke-width="${width}" stroke-opacity="${opacity}"/>`).join("");
+      `<ellipse cx="80" cy="-130" rx="33" ry="12" transform="rotate(${angle} 80 -130)" fill="none" stroke="${sign}" stroke-width="${width}" stroke-opacity="${opacity}"/>`).join("");
     const electrons = angles.map((angle, i) =>
-      `<g transform="rotate(${angle} 48 -108)"><circle class="electron" style="animation-delay:${-i * 1.3}s" r="2.8" fill="${night ? "#ffffff" : CORAL}"/></g>`).join("");
+      `<g transform="rotate(${angle} 80 -130)"><circle class="electron" style="animation-delay:${-i * 1.3}s" r="2.8" fill="${night ? "#ffffff" : CORAL}"/></g>`).join("");
+    const flying =
+      face([[146, -216], [155, -203], [146, -186], [137, -203]], "#38bdf8") + face([[146, -216], [155, -203], [146, -203]], "#7dd3fc") + face([[137, -203], [146, -203], [146, -186]], "#0284c7") +
+      line("M146 -186q5 6 0 11t2 11", K.pole, 1) + face([[143, -177], [148, -175], [143, -173]], YELLOW) + face([[150, -169], [145, -167], [150, -165]], CORAL);
+    const neighbor = circle(138, -88, 3.4, K.skin) + path("M134.2 -89.4a3.9 3.9 0 0 1 7.6 -.2q-3.6 1.4 -7.6 .2z", HAIR[2]) + path("M132.5 -78q0 -6 5.5 -6t5.5 6z", K.clothes[1]) + line("M141 -81l3.4 -8", K.skin, 1.8, ROUND);
+    const forSale = (color, x) => face([[x, -33], [x + 6, -24.5], [x, -14.5], [x - 6, -24.5]], color) + face([[x, -33], [x + 6, -24.5], [x, -24.5]], "#ffffff", ' fill-opacity=".4"');
+    const shades = ["#f0f9ff", "#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7", "#0369a1", "#075985", "#0c4a6e"];
     return (
-      path("M6 -88a42 42 0 0 1 84 0z", dome) + path("M40 -129.5a42 42 0 0 1 16 0l0 41.5h-16z", night ? NAVY : "#5f7fb4") +
-      rect(4, -84, 88, 84, wall) + rect(0, -90, 96, 7, K.cornice) +
-      (night ? orbits(7, 0.16) + orbits(4, 0.28) : "") + orbits(2, 1) + circle(48, -108, 4, sign) + electrons +
-      neon(48, -57, 25, "React", sign) + door(37, 22, 42, dome) + pane(12, -40, 15, 22) + pane(69, -40, 15, 22) + spill(34, 28)
+      path("M38 -110a42 42 0 0 1 84 0z", dome) + path("M72 -151.5a42 42 0 0 1 16 0v41.5h-16z", night ? NAVY : "#5f7fb4") +
+      rect(4, -106, 152, 106, wall) + rect(0, -112, 160, 7, K.cornice) +
+      (night ? orbits(7, 0.16) + orbits(4, 0.28) : "") + orbits(2, 1) + circle(80, -130, 4, sign) + electrons +
+      neon(80, -79, 28, "React", sign) + pane(14, -98, 16, 20, false) + pane(130, -98, 16, 20) + neighbor +
+      door(12, 22, 48, dome) + rect(44, -58, 110, 46, K.frame) + glass(46, -56, 106, 42) + label(99, -39, 16, K.tailwind, "Tailwind CSS") +
+      forSale(CORAL, 66) + forSale(PURPLE, 99) + forSale(GREEN, 132) +
+      shades.map((color, i) => path(`M${44 + i * 11} -70h11l${n(i * 0.6 - 2.4)} 11a5.8 4 0 0 1 -11.6 0z`, color)).join("") +
+      `<g class="kite">${line(`M144.4 -89C141 ${-132 + kite * 0.5} 149 ${-170 + kite} 147 ${-196 + kite}`, K.pole, 0.8)}<g transform="translate(0 ${kite}) rotate(24 146 -200)">${flying}</g></g>` +
+      spill(46, 106)
     );
   },
 
-  // Things for the wind, under an awning in ten shades of one color.
-  "Tailwind CSS"({ K, night, kite, neon, glass, pane, door, spill }) {
-    const [wall, board, sign] = K.tailwind;
-    const pale = night ? "#ffffff" : "#ffd2bf";
-    const sock = [[CORAL, 0, 13, 11], [pale, 9, 11.4, 9.6], [CORAL, 18, 9.6, 8], [pale, 27, 8, 6.4]].map(([color, x, from, to]) =>
-      face([[90 + x, -168.5 - from / 2], [99 + x, -168.1 - to / 2], [99 + x, -168.1 + to / 2], [90 + x, -168.5 + from / 2]], color)).join("");
-    const flying =
-      face([[34, -216], [43, -203], [34, -186], [25, -203]], "#38bdf8") + face([[34, -216], [43, -203], [34, -203]], "#7dd3fc") + face([[25, -203], [34, -203], [34, -186]], "#0284c7") +
-      line("M34 -186q5 6 0 11t2 11", K.pole, 1) + face([[31, -177], [36, -175], [31, -173]], YELLOW) + face([[38, -169], [33, -167], [38, -165]], CORAL);
-    const string = kite ? "M22 -136C19 -146 25 -158 35 -170" : "M22 -136C20 -160 26 -178 35 -196";
-    const forSale = (color, x, y) => face([[x, y - 11], [x + 7, y], [x, y + 12], [x - 7, y]], color) + face([[x, y - 11], [x + 7, y], [x, y]], "#ffffff", ' fill-opacity=".4"');
-    const shades = ["#f0f9ff", "#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7", "#0369a1", "#075985", "#0c4a6e"];
+  // The tower next door to React. Its elevator always goes to the next floor.
+  "Next.js"({ K, night, neon, spill }) {
+    const [body, dim, cabin] = K.next;
+    const lit = night ? LIT : "#bfe0f2";
+    const windows = [[1, 1, 0], [0, 1, 1], [1, 0, 1]].flatMap((floor, row) => floor.map((on, i) => rect(10 + i * 25, -128 + row * 26, 20, 18, on ? lit : dim, 1))).join("");
+    const passenger = circle(99, -14.6, 3.4, K.skin) + path("M95.2 -16a3.9 3.9 0 0 1 7.6 -.2q-3.6 1.4 -7.6 .2z", HAIR[1]) + path("M93.5 -3.5v-2.5q0 -4.6 5.5 -4.6t5.5 4.6v2.5z", K.clothes[0]);
     return (
-      line("M90 -136v-40", K.pole, 2) + `<g class="sock">${sock}</g>` +
-      `<g class="kite">${line(string, K.pole, 0.8)}<g transform="translate(0 ${kite}) rotate(24 34 -200)">${flying}</g></g>` +
-      rect(0, -134, 110, 134, wall) + rect(-3, -138, 116, 6, K.cornice) + pane(12, -125, 18, 24) + pane(46, -125, 18, 24, false) + pane(80, -125, 18, 24) +
-      rect(3, -94, 104, 21, board, 2) + neon(55, -78.6, 16, "Tailwind CSS", sign) +
-      glass(6, -56, 64, 42) + door(78, 23, 48, night ? "#184555" : "#5fb3bf") +
-      forSale(CORAL, 18, -34) + forSale(YELLOW, 38, -28) + forSale(GREEN, 57, -34) +
-      shades.map((color, i) => path(`M${i * 11} -70h11l${n(i * 0.8 - 3.2)} 13a5.9 4 0 0 1 -11.8 0z`, color)).join("") + spill(6, 64)
+      line("M60 -168v-15", K.pole, 2) + `<g class="bulb">${circle(60, -185, 2.6, CORAL)}</g>` +
+      path("M0 0v-168h120v168z", body, night ? ` stroke="${K.trim}" stroke-width="1.3"` : "") + rect(-3, -172, 126, 6, K.cornice) + neon(60, -140, 28, "Next.js", "#ffffff") + windows +
+      rect(87, -132, 24, 132, night ? "#1b2342" : "#d6eefb", 1) + line("M99 -132v132", K.pole, 0.8) +
+      `<g class="lift">${rect(88.5, -23.5, 21, 22, cabin, 1)}${passenger}${rect(88.5, -23.5, 21, 2.2, K.pole)}${rect(88.5, -3.7, 21, 2.2, K.pole)}</g>` +
+      rect(6, -50, 78, 4, K.cornice) + rect(10, -44, 19, 44, lit) + rect(32, -44, 12.5, 44, lit) + rect(46.5, -44, 12.5, 44, lit) + rect(62, -44, 18, 44, lit) +
+      rect(42, -26, 1.4, 8, body) + rect(47.6, -26, 1.4, 8, body) + spill(10, 70)
     );
   },
 
@@ -241,35 +246,6 @@ const SHOPS = {
       path("M18 -51h3v7l-1.5 2l-1.5 -2zM57 -51h4v4l-2 3l-2 -3z", plate, ' fill-opacity=".75"') + label(44, -56.5, 25, sign, "Rust", ' letter-spacing=".6"') + spill(12, 64)
     );
   },
-
-  // A playwright writes for the theater.
-  Playwright({ K, night, spill }) {
-    const [wall, board, ink] = K.playwright;
-    const [glad, sad] = K.masks;
-    const mask = (x, y, angle, color, mouth, eyes) =>
-      `<g transform="translate(${x} ${y}) rotate(${angle})">${path("M-14 -15q14 5 28 0q3 20 -4 27q-10 9 -20 0q-7 -7 -4 -27z", color)}${path(eyes, ink)}${path(mouth, ink)}</g>`;
-    const entrance = (x) =>
-      rect(x - 1.5, -53, 23, 53, K.frame) + rect(x, -51.5, 20, 51.5, night ? "#ffcf73" : "#8f3f4a") + rect(x + 9.3, -51.5, 1.4, 51.5, K.frame) +
-      circle(x + 7, -24, 1.1, ink) + circle(x + 13, -24, 1.1, ink);
-    const poster = (x, color) =>
-      rect(x - 1, -49, 16, 25, K.trim) + rect(x, -48, 14, 23, color) + circle(x + 7, -38, 4, "#ffffff", ' fill-opacity=".85"') + rect(x + 2.5, -31, 9, 1.6, ink);
-    // The bulbs go around the board, and every second one blinks later.
-    const across = Array.from({ length: 18 }, (_, i) => i * 7.14 - 2.7);
-    const down = [-89, -82, -75, -68];
-    const bulbs = ["", ""];
-    [...across.map((x) => [x, -95.8]), ...down.map((y) => [118.7, y]), ...across.map((x) => [x, -65.2]).reverse(), ...down.map((y) => [-2.7, y]).reverse()]
-      .forEach(([x, y], i) => { bulbs[i % 2] += `M${n(x - 1.5)} ${n(y)}a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0`; });
-    return (
-      path("M0 0v-142h14v-14h18v-12h52v12h18v14h14v142z", wall) + path("M0 -142h14v-14h18v-12h52v12h18v14h14v-4h-10v-14h-18v-12h-60v12h-18v14h-10z", K.cornice) +
-      line("M20 -100v-34M96 -100v-34", night ? "#a04f66" : "#f3b5ab", 7, ROUND) +
-      mask(72, -125, 9, sad, "M-7 9q7 -8 14 0q-7 -4 -14 0z", "M-9 -3q4 -5 7 1q-4 1.4 -7 -1zM9 -3q-4 -5 -7 1q4 1.4 7 -1z") +
-      mask(46, -130, -9, glad, "M-8 3q8 11 16 0q-8 4 -16 0z", "M-9 -3q3.4 -5 7 0q-3.4 -2 -7 0zM9 -3q-3.4 -5 -7 0q3.4 -2 7 0z") +
-      entrance(24) + entrance(48) + entrance(72) + poster(5, BLUE) + poster(97, YELLOW) +
-      rect(-5, -98, 126, 35, night ? "#c4384a" : "#c43f45", 2) + rect(-0.5, -93.5, 117, 26, board, 1) + label(58, -73.4, 21.5, ink, "Playwright") +
-      path("M-5 -63h126l-7 6h-112z", night ? "#8d2535" : "#9c2f36") +
-      path(bulbs[0], "#ffe08a", ' class="bulb"') + path(bulbs[1], "#ffe08a", ' class="bulb" style="animation-delay:-.6s"') + spill(22, 72)
-    );
-  },
 };
 
 // ---- On the sidewalk and on the road
@@ -288,17 +264,27 @@ const PIECES = {
     );
   },
 
-  // The next bus.
+  // A playwright writes for the theater, and this one is on tour: a double-decker with the masks and the lights of its marquee.
   bus({ K, night, headlight }) {
-    const [body, sign] = K.next;
+    const [body, shade, board, ink] = K.playwright;
+    const [glad, sad] = K.masks;
     const glass = night ? "#ffd98a" : "#bfe0f2";
-    const passenger = (x, i) => circle(x, -39, 3.2, K.skin) + path(`M${x - 4} -34q4 -4 8 0z`, K.clothes[i]);
+    const mask = (x, y, angle, color, mouth, eyes) =>
+      `<g transform="translate(${x} ${y}) rotate(${angle}) scale(.68)">${path("M-14 -15q14 5 28 0q3 20 -4 27q-10 9 -20 0q-7 -7 -4 -27z", color)}${path(eyes, ink)}${path(mouth, ink)}</g>`;
+    const passenger = (x, i) => circle(x, -72, 3.2, K.skin) + path(`M${n(x - 3.6)} -73.4a3.7 3.7 0 0 1 7.2 -.2q-3.4 1.4 -7.2 .2z`, HAIR[i]) + path(`M${n(x - 4.5)} -67q0 -2.6 4.5 -2.6t4.5 2.6z`, K.clothes[i]);
     const wheel = (x) => circle(x, -5, 7.4, TIRE, ` stroke="${night ? "#3d4a78" : TIRE}" stroke-width="1"`) + circle(x, -5, 3, HUB);
+    // Every second bulb blinks later.
+    const bulbs = ["", ""];
+    for (let i = 0; i < 20; i++) for (const [y, turn] of [[-62, 0], [-35, 1]]) bulbs[(i + turn) % 2] += `M${n(8 + i * 7.55)} ${y}a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0`;
     return (
-      path("M4 -8v-41q0 -5 5 -5h121q6 0 7 6l3 22v18z", body, night ? ` stroke="${K.trim}" stroke-width="1.3"` : "") +
-      [10, 29.5, 49, 68.5, 88].map((x) => rect(x, -49, 16.5, 15, glass, 1.5)).join("") + passenger(19, 0) + passenger(58, 1) + passenger(77, 2) +
-      rect(110, -49, 13, 40, glass, 1) + rect(116, -49, 1.2, 40, body) + path("M127 -49h4q4 0 4.6 5l1.6 11h-10.2z", glass) +
-      label(56, -14.5, 19, sign, "Next.js") + rect(136, -18, 5, 4, YELLOW) + rect(3, -16, 3, 5, "#ff5a4a") + headlight(153, -12, 17, 7.5) + wheel(24) + wheel(98)
+      path("M3 -8v-72q0 -6 6 -6h142q6 0 7 6l3 34v38z", body) + rect(3, -14, 158, 6, shade) +
+      [8, 28.5, 49, 69.5, 90, 110.5, 131].map((x) => rect(x, -81, 17.5, 14, glass, 1.5)).join("") + path("M151.5 -81h2q3 0 3.5 4l1 10h-6.5z", glass) + passenger(57.8, 0) + passenger(78.3, 1) + passenger(119.3, 2) +
+      [8, 28.5, 49, 69.5, 90].map((x) => rect(x, -30, 17.5, 13, glass, 1.5)).join("") + rect(112, -30, 14, 22, glass, 1) + rect(118.4, -30, 1.2, 22, body) + path("M131 -30h27.6l1.2 13h-28.8z", glass) +
+      rect(3, -65, 157, 33, shade) + rect(6, -59.5, 152, 22, board, 1) + path(bulbs[0], "#ffe08a", ' class="bulb"') + path(bulbs[1], "#ffe08a", ' class="bulb" style="animation-delay:-.6s"') +
+      label(101.6, -43.6, 20.2, ink, "Playwright") +
+      mask(31.4, -47, 9, sad, "M-7 9q7 -8 14 0q-7 -4 -14 0z", "M-9 -3q4 -5 7 1q-4 1.4 -7 -1zM9 -3q-4 -5 -7 1q4 1.4 7 -1z") +
+      mask(15.6, -50, -9, glad, "M-8 3q8 11 16 0q-8 4 -16 0z", "M-9 -3q3.4 -5 7 0q-3.4 -2 -7 0zM9 -3q-3.4 -5 -7 0q3.4 -2 7 0z") +
+      rect(156, -13, 5, 4, YELLOW) + rect(3, -13, 3, 4, "#ffb3a8") + headlight(174, -9, 17, 7.5) + wheel(30) + wheel(138)
     );
   },
 
@@ -333,12 +319,13 @@ const car = ({ night, headlight }, top, side) => {
 
 // ---- Street
 
-// The houses of the neighborhood, far behind the shops.
-function skyline(K, width, y, next) {
+// The houses of the neighborhood, far behind the shops. `room` is how much sky the row has.
+function skyline(K, width, y, room, next) {
   let out = "";
+  const scale = Math.min(1, room / 180);
   for (let x = 4; x < width - 30;) {
     const w = Math.min(26 + next() * 22, width - 6 - x);
-    const h = 92 + next() * 74;
+    const h = (92 + next() * 74) * scale;
     out += path(`M${n(x)} ${y}v${n(-h)}l${n(w / 2)} -13l${n(w / 2)} 13v${n(h)}z`, K.far);
     for (let left = x + 6; left < x + w - 7; left += 8) {
       for (let top = 8; top < 60; top += 11) if (next() < 0.4) out += rect(left, y - h + top, 3.6, 5, K.farLit);
@@ -356,7 +343,7 @@ function row(T, width, { y, road, sky: [top, bottom], far, clouds, shops, sidewa
   const end = y + 20 + road;
   return [
     ...(night ? stars() : clouds.map(cloud)),
-    skyline(K, width, y, next),
+    skyline(K, width, y, y - top, next),
     rect(0, y, width, 16, K.sidewalk), rect(0, y + 16, width, 4, K.curb), rect(0, y + 20, width, road, K.road), rect(0, end, width, 6, K.edge),
     traffic.length ? line(`M8 ${n(y + 20 + road * 0.52)}H${width - 8}`, K.lane, 1.4, ' stroke-dasharray="12 11"') : "",
     ...shops.map(([name, x]) => at(x, y, SHOPS[name](T))),
@@ -373,9 +360,9 @@ const motion = (width) => [
   ".walk{animation:walk 26s linear infinite alternate}@keyframes walk{to{transform:translateX(120px)}}",
   ".back{animation:back 26s linear infinite alternate}@keyframes back{to{transform:translateX(-120px)}}",
   ".leg{animation:leg .7s ease-in-out infinite alternate;transform-origin:0 -12px}.other{animation-delay:-.7s}@keyframes leg{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}",
-  ".sock{animation:sock 2.6s ease-in-out infinite alternate;transform-origin:90px -168px}@keyframes sock{from{transform:rotate(-7deg)}to{transform:rotate(9deg) scaleX(.95)}}",
-  ".kite{animation:kite 6s ease-in-out infinite alternate;transform-origin:22px -136px}@keyframes kite{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}",
-  ".electron{offset-path:path('M81 -108A33 12 0 1 1 15 -108A33 12 0 1 1 81 -108');animation:electron 4s linear infinite}@keyframes electron{to{offset-distance:100%}}",
+  ".kite{animation:kite 6s ease-in-out infinite alternate;transform-origin:144.4px -89px}@keyframes kite{from{transform:rotate(-4deg)}to{transform:rotate(3deg)}}",
+  ".electron{offset-path:path('M113 -130A33 12 0 1 1 47 -130A33 12 0 1 1 113 -130');animation:electron 4s linear infinite}@keyframes electron{to{offset-distance:100%}}",
+  ".lift{animation:lift 18s ease-in-out -4s infinite;transform:translateY(-56.5px)}@keyframes lift{0%,8%{transform:none}16%,26%{transform:translateY(-56.5px)}32%,42%{transform:translateY(-82.5px)}48%,68%{transform:translateY(-108.5px)}86%,100%{transform:none}}",
   ".gear{animation:gear 16s linear infinite;transform-origin:70px -103px}@keyframes gear{to{transform:rotate(360deg)}}",
   ".spark{animation:spark 2.4s steps(1) infinite}@keyframes spark{0%,14%,28%,60%{opacity:1}7%,21%,40%,74%{opacity:0}}",
   ".bulb{animation:bulb 1.2s steps(1) infinite}@keyframes bulb{50%{opacity:.35}}",
@@ -383,7 +370,7 @@ const motion = (width) => [
   ".bloom{animation:bloom 5s ease-in-out infinite}@keyframes bloom{0%,60%,100%{transform:none}70%{transform:translateY(6.2px)}80%{transform:translateY(-2.5px)}90%{transform:translateY(1.2px)}}",
   ".steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{transform:translateY(3px);opacity:0}40%{opacity:1}100%{transform:translateY(-4px);opacity:0}}",
   ".tail{animation:tail 4s ease-in-out infinite alternate;transform-origin:1px -1px}@keyframes tail{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}",
-  "@media (prefers-reduced-motion:reduce){.cloud,.drive,.walk,.back,.leg,.sock,.kite,.electron,.gear,.spark,.bulb,.coil,.bloom,.steam,.tail{animation:none}.electron{offset-distance:20%}}",
+  "@media (prefers-reduced-motion:reduce){.cloud,.drive,.walk,.back,.leg,.kite,.electron,.lift,.gear,.spark,.bulb,.coil,.bloom,.steam,.tail{animation:none}.electron{offset-distance:20%}}",
 ].join("");
 
 const fade = (id, from, to) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" ${from}/><stop offset="1" ${to}/></linearGradient>`;
