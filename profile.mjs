@@ -1,9 +1,10 @@
-// Draws the technologies as a street, where every shop plays with its name.
+// Draws the profile: the name on the hill, and below it the technologies as a street, where every shop plays with its name.
 // Inside a piece the ground is at 0 and up is negative, so a roof at -150 is 150 high.
 import { ICONS } from "./icons.mjs";
-import { THEMES, cloud, document, face, n, random, text } from "./neighborhood.mjs";
+import { ROUND, at, circle, cloud, document, face, fade, line, n, path, random, rect, text } from "./shapes.mjs";
+import { SIGNS, sign, signDefs, signMotion } from "./sign.mjs";
 
-const LABEL = "Technologies as a street of shops: TypeScript, React, Tailwind CSS, Next.js, Node.js, Postgres, Rust, Java, Spring, Playwright and Docker.";
+const LABEL = "Lorenzo Borges, and a street of technologies: TypeScript, React, Tailwind CSS, Next.js, Node.js, Postgres, Rust, Java, Spring, Playwright and Docker.";
 
 const [CORAL, YELLOW, GREEN, BLUE, PURPLE, PAPER, NAVY] = ["#ff7a59", "#ffd34d", "#4cc97a", "#4cc2ff", "#b48ce0", "#f4f6fb", "#1b2342"];
 const [LIT, DARK, TIRE, HUB] = ["#ffd166", "#0f1428", "#0b0f1e", "#aab4c8"];
@@ -11,6 +12,7 @@ const HAIR = ["#3a2a20", "#a8481f", "#7a4a2a"];
 
 const PAINT = {
   dark: {
+    night: true, leaves: ["#2a6656", "#3c8a70"], wood: "#5a4638",
     sidewalk: "#2d3960", curb: "#46548a", road: "#171f3a", lane: "#4a5789", edge: "#111830", far: "#151c33", farLit: "#3a3f55",
     frame: "#141a30", cornice: "#c9d3f0", trim: "#c9d3f0", pole: "#8492c2", shelf: "#8a6a35", glass: ["#ffe9b0", "#ffc860"], unlit: "#26315c",
     skin: "#f0c7a4", clothes: ["#ffb48f", "#8fd0ff", "#c5e08f"],
@@ -20,6 +22,7 @@ const PAINT = {
     java: ["#74452e", "#ffb37d", "#c4572b"], next: ["#0b0e18", "#26315c"], docker: ["#eef4fb", "#c9d6e6", "#0b63b0", "#2496ed"],
   },
   light: {
+    night: false, leaves: ["#5fa06a", "#83bf86"], wood: "#8a6a4d",
     sidewalk: "#e4e8ee", curb: "#c3cbd7", road: "#c6cedb", lane: "#ffffff", edge: "#b7a07b", far: "#eef2f7", farLit: "#dfe6ef",
     frame: "#ffffff", cornice: "#b4c2d6", trim: "#ffffff", pole: "#7d8899", shelf: "#6f8aa0", glass: ["#d6eefb", "#a9d6ef"], unlit: "#d8e6f2",
     skin: "#d9a27c", clothes: ["#e0633f", "#2f7fc4", "#5f9470"],
@@ -31,11 +34,12 @@ const PAINT = {
 };
 
 // A row is a stretch of the street, and `y` is where its shops touch the ground. The phone has three rows.
+// Behind the first row is the hill with the name, so that row has no clouds and no stars of its own.
 const LAYOUTS = {
   wide: {
     width: 904, height: 302, kite: 0,
     rows: [{
-      y: 230, road: 54, sky: [4, 110], far: "wide 11", clouds: [[186, 50, 0.95], [500, 46, 1.1], [716, 42, 0.9]],
+      y: 230, road: 54, sky: [4, 110], far: "wide 11",
       shops: [["TypeScript", 8], ["React", 172], ["Next.js", 339], ["Node.js", 460], ["Postgres", 552], ["Rust", 671], ["Java", 766]],
       sidewalk: [["bush", 334], ["bush", 456]],
       people: [[150, 0, "walk"], [488, 1, "back"], [768, 2, "back"]],
@@ -46,7 +50,7 @@ const LAYOUTS = {
   phone: {
     width: 358, height: 742, kite: 26,
     rows: [{
-      y: 200, road: 16, sky: [2, 90], far: "phone 5", clouds: [[196, 46, 0.8]],
+      y: 200, road: 16, sky: [2, 90], far: "phone 5",
       shops: [["TypeScript", 12], ["React", 184]], sidewalk: [["bush", 9.5]], people: [[54, 0, "walk"]],
     }, {
       y: 436, road: 16, sky: [256, 334], far: "phone 6", clouds: [[238, 294, 0.75]],
@@ -62,19 +66,12 @@ const LAYOUTS = {
 
 // ---- Shapes
 
-const path = (d, fill, extra = "") => `<path d="${d}" fill="${fill}"${extra}/>`;
-const line = (d, stroke, width, extra = "") => path(d, "none", ` stroke="${stroke}" stroke-width="${width}"${extra}`);
-const circle = (x, y, r, fill, extra = "") => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${fill}"${extra}/>`;
-const rect = (x, y, width, height, fill, radius = 0) =>
-  `<rect x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" fill="${fill}"${radius ? ` rx="${radius}"` : ""}/>`;
 const label = (x, y, size, fill, content, extra = "") => text(x, y, size, 800, fill, content, ` text-anchor="middle"${extra}`);
-const at = (x, y, piece) => `<g transform="translate(${n(x)} ${n(y)})">${piece}</g>`;
-const ROUND = ' stroke-linecap="round"';
 
 // What several pieces share, in the colors of one theme.
 function tools(theme, kite) {
-  const { night, leaves, wood } = THEMES[theme];
   const K = PAINT[theme];
+  const { night, leaves, wood } = K;
   // A sign is a neon light at night and plain letters by day.
   const neon = (x, y, size, name, color) => {
     if (!night) return label(x, y, size, color, name);
@@ -321,7 +318,7 @@ function row(T, width, { y, road, sky: [top, bottom], far, clouds, shops, sidewa
     circle(next() * width, top + next() * (bottom - top), 0.6 + next() * 0.7, "#c9d6ff", ` fill-opacity="${n(0.3 + next() * 0.5)}"`));
   const end = y + 20 + road;
   return [
-    ...(night ? stars() : clouds.map(cloud)),
+    ...(!clouds ? [] : night ? stars() : clouds.map(cloud)),
     skyline(K, width, y, y - top, next),
     rect(0, y, width, 16, K.sidewalk), rect(0, y + 16, width, 4, K.curb), rect(0, y + 20, width, road, K.road), rect(0, end, width, 6, K.edge),
     traffic.length ? line(`M8 ${n(y + 20 + road * 0.52)}H${width - 8}`, K.lane, 1.4, ' stroke-dasharray="12 11"') : "",
@@ -346,20 +343,21 @@ const motion = (width) => [
   ".bulb{animation:bulb 1.2s steps(1) infinite}@keyframes bulb{50%{opacity:.35}}",
   ".steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{transform:translateY(3px);opacity:0}40%{opacity:1}100%{transform:translateY(-4px);opacity:0}}",
   ".tail{animation:tail 4s ease-in-out infinite alternate;transform-origin:1px -1px}@keyframes tail{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}",
-  "@media (prefers-reduced-motion:reduce){.cloud,.drive,.walk,.back,.leg,.kite,.atom,.stream,.spark,.bulb,.steam,.tail{animation:none}}",
+  "@media (prefers-reduced-motion:reduce){.cloud,.drive,.walk,.back,.leg,.kite,.atom,.stream,.spark,.bulb,.steam,.tail,.light,.shine,.roller{animation:none}}",
 ].join("");
 
-const fade = (id, from, to) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" ${from}/><stop offset="1" ${to}/></linearGradient>`;
-
 // `font` is a woff2 file in base64.
-export function street({ font }) {
+export function profile({ font }) {
   const files = {};
-  for (const theme of Object.keys(THEMES)) {
+  for (const theme of Object.keys(PAINT)) {
     const [above, below] = PAINT[theme].glass;
-    const defs = `<defs><radialGradient id="halo"><stop offset=".3" stop-color="#61dafb" stop-opacity=".4"/><stop offset="1" stop-color="#61dafb" stop-opacity="0"/></radialGradient>${fade("glass", `stop-color="${above}"`, `stop-color="${below}"`)}${fade("spill", 'stop-color="#ffd98a" stop-opacity=".45"', 'stop-color="#ffd98a" stop-opacity="0"')}</defs>`;
+    const defs = `${signDefs(theme)}<radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".62"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><radialGradient id="halo"><stop offset=".3" stop-color="#61dafb" stop-opacity=".4"/><stop offset="1" stop-color="#61dafb" stop-opacity="0"/></radialGradient>${fade("glass", `stop-color="${above}"`, `stop-color="${below}"`)}${fade("spill", 'stop-color="#ffd98a" stop-opacity=".45"', 'stop-color="#ffd98a" stop-opacity="0"')}`;
     for (const [name, layout] of Object.entries(LAYOUTS)) {
       const T = tools(theme, layout.kite);
-      files[`street-${name}-${theme}.svg`] = document(layout, LABEL, font, motion(layout.width), defs + layout.rows.map((r) => row(T, layout.width, r)).join(""));
+      const { width, height, rows } = layout;
+      const { drop } = SIGNS[name];
+      const body = sign(T, SIGNS[name], width, drop + rows[0].y) + at(0, drop, rows.map((r) => row(T, width, r)).join(""));
+      files[`profile-${name}-${theme}.svg`] = document({ width, height: height + drop }, LABEL, font, signMotion + motion(width), defs, body);
     }
   }
   return files;
